@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Espace Membre</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .header { display: flex; justify-content: space-between; border-bottom: 2px solid #333; padding-bottom: 10px; margin-bottom: 20px;}
+        .container { display: flex; gap: 20px; }
+        .box { border: 1px solid #ddd; padding: 15px; flex: 1; border-radius: 5px; }
+        .results { margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .success { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>Bonjour, <strong><%= user.prenom %> <%= user.nom %></strong></div>
+        <a href="/logout">Se déconnecter</a>
+    </div>
+
+    <% if (message) { %> <p class="success"><%= message %></p> <% } %>
+
+    <div class="container">
+        <div class="box">
+            <h3>🔍 Rechercher un trajet</h3>
+            <form action="/search" method="POST">
+                <label>Départ :</label>
+                <input type="text" name="villeDepart" required style="width:95%"><br><br>
+                <label>Arrivée :</label>
+                <input type="text" name="villeArrivee" required style="width:95%"><br><br>
+                <label>Date :</label>
+                <input type="date" name="date" required style="width:95%"><br><br>
+                <label>Prix Max (optionnel) :</label>
+                <input type="number" name="prixMax" style="width:95%"><br><br>
+                <button type="submit">Rechercher</button>
+            </form>
+        </div>
+
+        <div class="box">
+            <h3>🚗 Proposer un trajet</h3>
+            <form action="/propose" method="POST">
+                <label>Départ :</label>
+                <input type="text" name="villeDepart" required style="width:95%"><br><br>
+                <label>Arrivée :</label>
+                <input type="text" name="villeArrivee" required style="width:95%"><br><br>
+                <label>Date :</label>
+                <input type="date" name="date" required style="width:95%"><br><br>
+                <label>Nb de places :</label>
+                <input type="number" name="nbPlaces" min="1" required style="width:95%"><br><br>
+                <label>Prix :</label>
+                <input type="number" name="prix" min="0" required style="width:95%"><br><br>
+                <button type="submit">Publier</button>
+            </form>
+        </div>
+    </div>
+
+    <% if (results && results.length > 0) { %>
+        <div class="results">
+            <h3>Résultats disponibles</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Trajet</th>
+                        <th>Date (AAMMJJ)</th>
+                        <th>Places</th>
+                        <th>Prix</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+               <tbody>
+    <% results.forEach(function(r) { %>
+        <tr>
+            <td><%= r.villeDepart %> ➝ <%= r.villeArrivee %></td>
+            
+            <td>
+                <% 
+                    let dateStr = r.date.toString();
+                    let annee = "20" + dateStr.substring(0, 2);
+                    let mois = dateStr.substring(2, 4);
+                    let jour = dateStr.substring(4, 6);
+                %>
+                <%= jour %>/<%= mois %>/<%= annee %>
+            </td>
+            <td><%= r.nbPlaces %></td>
+            <td><%= r.prix %> €</td>
+            <td>
+                <form action="/book/<%= r.idProposition %>" method="POST">
+                    <button type="submit">Réserver</button>
+                </form>
+            </td>
+        </tr>
+    <% }); %>
+</tbody>
+            </table>
+        </div>
+    <% } %>
+</body>
+</html>

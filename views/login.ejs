@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Connexion - CovoitFacile</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding-top: 50px; }
+        form { border: 1px solid #ccc; padding: 20px; border-radius: 5px; }
+        input { display: block; margin-bottom: 10px; width: 100%; padding: 5px; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <form action="/login" method="POST">
+        <h2>Authentification</h2>
+        <% if (error) { %> <p class="error"><%= error %></p> <% } %>
+        <label>Email :</label>
+        <input type="email" name="email" required placeholder="pierre@test.com">
+        <label>Mot de passe :</label>
+        <input type="password" name="password" required placeholder="1234">
+        <button type="submit">Se connecter</button>
+    </form>
+</body>
+</html>
